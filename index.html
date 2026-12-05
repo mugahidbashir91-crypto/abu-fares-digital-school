@@ -32,9 +32,70 @@
       margin: 0;
       padding: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-    }
+    }<script>
+  let piSessionToken = null;
 
-    body {
+  function onIncompletePaymentFound(payment) {
+    console.log("Incomplete payment:", payment);
+  }
+
+  async function signInWithPi() {
+    const btn = document.getElementById("pi-login-btn");
+    try {
+      if (!window.Pi) {
+        alert("يرجى فتح الرابط داخل متصفح Pi Browser لتحميل Pi SDK.");
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+
+      await window.Pi.init({ version: "2.0" });
+      const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+
+      if (!auth || !auth.accessToken) {
+        throw new Error("لم يتم استلام accessToken");
+      }
+
+      const res = await fetch("https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accessToken: auth.accessToken })
+      });
+
+      if (!res.ok) {
+        throw new Error("فشل التحقق من App Studio");
+      }
+
+      const data = await res.json();
+      piSessionToken = data.sessionToken;
+
+      if (btn && data.user && data.user.username) {
+        btn.textContent = "متصل بـ Pi: @" + data.user.username;
+      }
+    } catch (err) {
+      console.error(err);
+      alert("تعذر إتمام تسجيل الدخول عبر Pi. تأكد من فتح الصفحة داخل Pi Browser.");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  window.addEventListener("load", async () => {
+    if (window.Pi) {
+      try {
+        await window.Pi.init({ version: "2.0" });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  });
+</script>
+
+
+    body {<button type="button" onclick="signInWithPi()" id="pi-login-btn" style="padding:10px 16px;border-radius:8px;background:#5e2b97;color:#fff;border:none;font-weight:bold;cursor:pointer;">
+  تسجيل الدخول عبر Pi
+</button>
+
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
