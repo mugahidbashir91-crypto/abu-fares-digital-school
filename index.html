@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرسة أبو فارس الرقمية العالمية | Abu Fares Digital International School</title>
+  <meta name="description" content="مدرسة أبو فارس الرقمية العالمية (KG1 – Grade 12): تعليم مجاني للجميع عبر مناهج قطر وسنغافورة وكندا، مع موجه ذكي وملف أكاديمي واختبار تأهيلي للمجانية الكاملة." />
+  <style>
+    :root {
+      --navy-dark: #071938;
+      --navy: #0c2654;
+      --navy-light: #163a7a;
+      --gold: #d4a024;
+      --gold-light: #f3cf6b;
+      --gold-soft: #fdf8e8;
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --text: #152238;
+      --muted: #5a6a85;
+      --success: #137333;
+      --success-bg: #e6f4ea;
+      --border: #dce4f2;
+      --shadow: 0 10px 28px rgba(12, 38, 84, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Header & Top Banner */
+    .top-banner {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      text-align: center;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.2px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 28px 20px 36px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .emblem {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1d4ed8, var(--navy-dark));
+      border: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .emblem span:first-child {
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .emblem span:last-child {
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 3px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand-text .en-title {
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .brand-text .tagline {
+      font-size: 0.88rem;
+      color: #d6e2ff;
+      margin-top: 4px;
+    }
+
+    .student-status-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(243, 207, 107, 0.45);
+      padding: 12px 16px;
+      border-radius: 14px;
+      min-width: 250px;
+    }
+
+    .student-status-pill .status-label {
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .student-status-pill .status-value {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    /* Navigation Tabs */
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold-light);
+      box-shadow: 0 4px 12px rgba(212, 160, 36, 0.35);
+    }
+
+    /* Main Layout */
+    main {
+      padding: 28px 0 48px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: #7c5806;
+      border: 1px solid #eed286;
+    }
+
+    .badge.free {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #b7e1c3;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-box {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #fff;
+    }
+
+    .pillar-box.selected, .pillar-box:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .pillar-box h3 {
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .grade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .grade-pill {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8faff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .grade-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .subject-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .subject-item {
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .subject-item strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .subject-item span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Lesson & Quiz Styles */
+    .segment-box {
+      background: #f9fbff;
+      border-right: 4px solid var(--navy);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .segment-box h4 {
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .quiz-q {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-q p {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .quiz-q label {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .quiz-q label:hover {
+      background: #eef3fc;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    /* AI Tutor Chat */
+    .chat-box {
+      background: #f5f8ff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      max-width: 88%;
+      font-size: 0.93rem;
+    }
+
+    .msg.ai {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .msg.user {
+      background: var(--navy);
+      color: #fff;
+      margin-right: auto;
+    }
+
+    .alert-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #b7e1c3;
+    }
+
+    .alert-info {
+      background: var(--gold-soft);
+      color: #7c5806;
+      border: 1px solid #eed286;
+    }
+
+    /* Privacy Modal / Section & Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #d6e2ff;
+      padding: 28px 16px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--gold-light);
+      text-decoration: none;
+      margin-left: 14px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .brand-text h1 { font-size: 1.25rem; }
+      .student-status-pill { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner">
+    كل إنسان يستحق التعليم • Every Human Being Deserves Education • تعليم مجاني للجميع (KG1 – Grade 12)
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="header-grid">
+        <div class="brand">
+          <div class="emblem" aria-label="شعار مدرسة أبو فارس الرقمية العالمية">
+            <span>🎓</span>
+            <span>KG1 – G12</span>
+          </div>
+          <div class="brand-text">
+            <h1>مدرسة أبو فارس الرقمية العالمية</h1>
+            <div class="en-title">Abu Fares Digital International School</div>
+            <div class="tagline">منارة تعليمية مفتوحة للدول العربية والإسلامية وأفريقيا والعالم</div>
+          </div>
+        </div>
+
+        <div class="student-status-pill">
+          <span class="status-label">حالة الملف الأكاديمي للطالب</span>
+          <div class="status-value" id="headerStatusText">مسار المحتوى المجاني مفعّل • بانتظار التقييم</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('curricula', this)">1. المناهج والصفوف (KG1–G12)</button>
+        <button class="tab-btn" onclick="switchTab('lesson', this)">2. الدرس التفاعلي والاختبار</button>
+        <button class="tab-btn" onclick="switchTab('tutor', this)">3. الموجه الذكي (AI Tutor)</button>
+        <button class="tab-btn" onclick="switchTab('waiver', this)">4. الاختبار التأهيلي للمجانية</button>
+        <button class="tab-btn" onclick="switchTab('profile', this)">5. الملف الأكاديمي والخصوصية</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: Curricula & Grades -->
+    <section id="tab-curricula" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">اختر الإطار المنهجي المرجعي</h2>
+          <span class="badge">63 ساعة دراسية لكل مادة (56 شرح + 7 مراجعة)</span>
+        </div>
+        <div class="grid-3">
+          <div class="pillar-box selected" onclick="selectCurriculum('قطر (الهوية العربية والإسلامية)', this)">
+            <h3>🇶🇦 المنهج المرجعي: قطر</h3>
+            <p>ترسيخ الهوية العربية والإسلامية والقيم التربوية واللغة العربية مع التدرج الحديث.</p>
+          </div>
+          <div class="pillar-box" onclick="selectCurriculum('سنغافورة (الرياضيات والعلوم)', this)">
+            <h3>🇸🇬 المنهج المرجعي: سنغافورة</h3>
+            <p>بناء الفهم العميق وحل المشكلات والنماذج البصرية في الرياضيات والعلوم.</p>
+          </div>
+          <div class="pillar-box" onclick="selectCurriculum('كندا (المهارات واللغات والتفكير)', this)">
+            <h3>🇨🇦 المنهج المرجعي: كندا</h3>
+            <p>تنمية التفكير النقدي، البحث، المهارات الرقمية، وإتقان اللغات والتواصل.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">استعراض الصفوف الدراسية (14 مستوى من KG1 إلى Grade 12)</h2>
+          <span class="badge free" id="selectedCurriculumBadge">المنهج المختار: قطر</span>
+        </div>
+
+        <div class="grade-pills" id="gradePills"></div>
+
+        <div id="gradeDetailsBox">
+          <h3 id="gradeHeading" style="color: var(--navy); margin-bottom: 6px;"></h3>
+          <p id="gradeSummary" style="color: var(--muted); margin-bottom: 14px;"></p>
+          <div class="subject-list" id="subjectList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Interactive Lesson & Quiz -->
+    <section id="tab-lesson" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">نموذج درس متكامل: العلوم — الصف الرابع (القوى والحركة)</h2>
+          <span class="badge free">محتوى مجاني + كراسة مراجعة + واجب + اختبار</span>
+        </div>
+
+        <div class="segment-box">
+          <h4>المقطع الأول (5 دقائق): ما معنى القوة؟ (دفع أم سحب؟)</h4>
+          <p><strong>القوة</strong> هي دفع أو سحب يؤثر في جسم. <strong>الدفع</strong> يبعد الجسم عنك (مثل ركل الكرة للأمام)، و<strong>السحب</strong> يقرّب الجسم نحوك (مثل جرّ حقيبة بعجلات خلفك).</p>
+        </div>
+
+        <div class="segment-box">
+          <h4>المقطع الثاني (6 دقائق): ماذا تفعل القوة بالأجسام؟</h4>
+          <p>تستطيع القوة: (1) تحريك جسم ساكن، (2) إيقاف جسم متحرك كاستخدام مكابح الدراجة، (3) تغيير سرعة الجسم أو اتجاه حركته.</p>
+        </div>
+
+        <div class="segment-box">
+          <h4>المقطع الثالث (4 دقائق): الربط بالواقع والسلامة</h4>
+          <p>كلما زادت القوة المؤثرة على جسم له نفس الكتلة، زاد التغير في حركته. لذلك نلتزم بقواعد الأمان وربط حزام السلامة والتمهل في الأماكن المزدحمة.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="subject-item">
+            <strong>📘 كراسة المراجعة السريعة (PDF)</strong>
+            <span>ملخص القوة والدفع والسحب + جدول مقارنة + نشاط استقصائي منزلي بكرة خفيفة.</span>
+          </div>
+          <div class="subject-item">
+            <strong>✍️ الواجب المنزلي</strong>
+            <span>أكمل: تحريك الجسم بعيداً عنك يسمى (الدفع)، وجذب الجسم نحوك يسمى (السحب).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">اختبار الدرس القصير (يُسجّل مباشرة في الملف الأكاديمي)</h2>
+          <span class="badge">الدرجة من 10</span>
+        </div>
+
+        <div class="quiz-q">
+          <p>1. جرّ حقيبة مدرسية بعجلات خلفك يُعدّ مثالاً على:</p>
+          <label><input type="radio" name="q1" value="push" /> قوة دفع</label>
+          <label><input type="radio" name="q1" value="pull" /> قوة سحب</label>
+        </div>
+
+        <div class="quiz-q">
+          <p>2. إيقاف دراجة متحركة باستخدام المكابح يمثّل:</p>
+          <label><input type="radio" name="q2" value="effect" /> أثراً للقوة في إيقاف جسم متحرك</label>
+          <label><input type="radio" name="q2" value="none" /> عدم وجود أي قوة مؤثرة</label>
+        </div>
+
+        <div class="quiz-q">
+          <p>3. إذا دفعت صندوقاً خفيفاً وآخر ثقيلاً بالقوة نفسها، فأيهما يتحرك بسهولة أكبر؟</p>
+          <label><input type="radio" name="q3" value="light" /> الصندوق الأخف لأن كتلته أقل</label>
+          <label><input type="radio" name="q3" value="heavy" /> الصندوق الأثقل دائماً</label>
+        </div>
+
+        <button class="btn btn-primary" onclick="gradeLessonQuiz()">تصحيح الاختبار وحفظ النتيجة في ملفي</button>
+        <div id="lessonQuizResult" class="alert-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI Tutor -->
+    <section id="tab-tutor" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">الموجه الذكي التفاعلي (AI Tutor)</h2>
+          <span class="badge free">مساندة تعليمية فورية تحت إشراف منهجي</span>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="msg ai">
+            مرحباً بك في <strong>مدرسة أبو فارس الرقمية العالمية</strong>! أنا الموجه الذكي لمساعدتك في فهم الدروس وحل التدريبات خطوة بخطوة. اسألني عن <strong>القوة والدفع والسحب</strong>، أو <strong>نظام الساعات الدراسية</strong>، أو <strong>الاختبار التأهيلي للمجانية</strong>.
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <button class="grade-pill" onclick="askPreset('اشرح لي الفرق بين الدفع والسحب بمثال بسيط')">اشرح الدفع والسحب</button>
+          <button class="grade-pill" onclick="askPreset('أعطني سؤالاً تدريبياً إضافياً في العلوم')">سؤال تدريبي إضافي</button>
+          <button class="grade-pill" onclick="askPreset('كيف أحصل على المجانية الكاملة للاختبارات؟')">كيف أحصل على المجانية؟</button>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <input type="text" id="tutorInput" class="form-control" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter') sendTutorMsg()" />
+          <button class="btn btn-primary" onclick="sendTutorMsg()">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Free-Access Qualification Test -->
+    <section id="tab-waiver" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">الاختبار التأهيلي للمجانية الكاملة (Fee-Waiver Track)</h2>
+          <span class="badge free">التعليم حق — إعفاء كامل من رسوم الـ 10$ لغير القادرين</span>
+        </div>
+        <p style="margin-bottom: 16px; color: var(--muted);">
+          صُمم هذا المسار ليحفظ كرامة الطالب ويضمن ألا يقف مبلغ الـ 10 دولارات السنوي عائقاً أمام أي طالب مجتهد أو متأثر بظروف اقتصادية أو إنسانية في الدول العربية والإسلامية وأفريقيا والعالم.
+        </p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>اسم الطالب أو الاسم المستعار</label>
+            <input type="text" id="wName" class="form-control" placeholder="مثال: أحمد محمد" />
+          </div>
+          <div class="form-group">
+            <label>الدولة / المدينة</label>
+            <input type="text" id="wCountry" class="form-control" placeholder="مثال: السودان / الخرطوم" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>المرحلة الدراسية</label>
+            <select id="wStage" class="form-control">
+              <option value="early">الروضة والابتدائية المبكرة (KG1 – Grade 3)</option>
+              <option value="middle" selected>الابتدائية المتقدمة والإعدادية (Grades 4 – 9)</option>
+              <option value="high">المرحلة الثانوية (Grades 10 – 12)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>سبب طلب الإعفاء الميسّر (يُحفظ بسرية تامة)</label>
+            <select id="wReason" class="form-control">
+              <option>ظروف أسرية أو دخل محدود</option>
+              <option>ظروف نزوح أو أزمات إنسانية</option>
+              <option>دراسة ذاتية دون مصدر دعم مالي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quiz-q">
+          <p>سؤال تشخيصي 1: اشترى طالب 3 دفاتر بسعر متساوٍ، فكان المجموع 12 وحدة نقدية. ما سعر الدفتر الواحد؟</p>
+          <label><input type="radio" name="wq1" value="4" /> 4 وحدات نقدية</label>
+          <label><input type="radio" name="wq1" value="6" /> 6 وحدات نقدية</label>
+        </div>
+
+        <div class="quiz-q">
+          <p>سؤال تشخيصي 2: إذا وصلت الحافلة الأولى الساعة 8:00 صباحاً وتصل حافلة كل 30 دقيقة، فمتى تصل الحافلة الثالثة؟</p>
+          <label><input type="radio" name="wq2" value="900" /> 9:00 صباحاً</label>
+          <label><input type="radio" name="wq2" value="830" /> 8:30 صباحاً</label>
+        </div>
+
+        <div class="form-group">
+          <label>تعهد الجدية: ما المادة التي ترغب في التميز فيها هذا العام؟</label>
+          <input type="text" id="wGoal" class="form-control" placeholder="اكتب هدفك الدراسي باختصار..." />
+        </div>
+
+        <button class="btn btn-gold" onclick="submitWaiverTest()">اعتماد الاختبار وتفعيل الملف المجاني فوراً</button>
+        <div id="waiverResult" class="alert-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Academic File & Privacy -->
+    <section id="tab-profile" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">الملف الأكاديمي للطالب (Academic File)</h2>
+          <span class="badge" id="profileWaiverBadge">الحالة المالية: مسار مجاني قيد التفعيل</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="subject-item">
+            <strong>اسم المتعلم</strong>
+            <span id="profName">طالب مدرسة أبو فارس الرقمية</span>
+          </div>
+          <div class="subject-item">
+            <strong>المنهج المرجعي المختار</strong>
+            <span id="profCurr">قطر (الهوية العربية والإسلامية)</span>
+          </div>
+          <div class="subject-item">
+            <strong>نتيجة آخر اختبار قصير</strong>
+            <span id="profScore">لم يُؤدَّ بعد</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="privacy">
+        <div class="card-header">
+          <h2 class="card-title">سياسة الخصوصية وحماية الطلاب (Privacy Policy)</h2>
+          <span class="badge free">معتمدة للنشر على Google Play & App Store</span>
+        </div>
+        <p style="margin-bottom: 10px;">
+          تلتزم <strong>«مدرسة أبو فارس الرقمية العالمية»</strong> بحماية خصوصية الطلاب من <strong>KG1 إلى Grade 12</strong> وأولياء أمورهم. لا نبيع بيانات الطلاب لأي جهة إعلانية، ونحفظ بيانات طلبات الإعفاء المالي بسرية واحترام كاملين.
+        </p>
+        <ul style="padding-right: 20px; color: var(--muted); font-size: 0.93rem;">
+          <li>تُستخدم بيانات الملف الأكاديمي فقط لتوثيق الدروس، الواجبات، والاختبارات وتفعيل مسار المجانية.</li>
+          <li>يُنصح بمشاركة ولي الأمر في تسجيل الطلاب الصغار ومراجعة بياناتهم.</li>
+          <li>يحق للطالب أو ولي الأمر طلب الاطلاع على البيانات أو تعديلها أو حذفها في أي وقت عبر البريد الرسمي: <strong>mugahidbashir91@hotmail.com</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>مدرسة أبو فارس الرقمية العالمية (Abu Fares Digital International School)</strong><br />
+        <span>الفكرة والتصميم: <strong>مجاهد قسم الله محمد بشير أبو فارس (Mugahid Gasmalla Mohamed Bashir Abu Fares)</strong></span>
+      </div>
+      <div class="footer-links">
+        <a href="#privacy" onclick="switchTab('profile', document.querySelectorAll('.tab-btn')[4])">سياسة الخصوصية</a>
+        <a href="mailto:mugahidbashir91@hotmail.com">mugahidbashir91@hotmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const grades = [
+      { id: "KG1", title: "الروضة الأولى (KG1)", desc: "تأسيس لغوي وحسي وعددي ومهارات سلوكية بمقاطع قصيرة وأنشطة أسرية." },
+      { id: "KG2", title: "الروضة الثانية (KG2)", desc: "تهيئة للقراءة والكتابة والحس العددي والآداب الإسلامية والحياتية." },
+      { id: "G1", title: "الصف الأول الابتدائي (Grade 1)", desc: "بناء مهارات القراءة والكتابة والعمليات الحسابية الأساسية والاستكشاف العلمي." },
+      { id: "G2", title: "الصف الثاني الابتدائي (Grade 2)", desc: "توسيع المفردات اللغوية، الجمع والطرح، والظواهر البيئية القريبة." },
+      { id: "G3", title: "الصف الثالث الابتدائي (Grade 3)", desc: "القراءة الفاهمة، الضرب والقسمة، والتجارب العلمية البسيطة." },
+      { id: "G4", title: "الصف الرابع الابتدائي (Grade 4)", desc: "الانتقال إلى التحليل العلمي (مثل القوى والحركة) والكسور والتعبير الكتابي." },
+      { id: "G5", title: "الصف الخامس الابتدائي (Grade 5)", desc: "تعميق المفاهيم الرياضية والعلوم التطبيقية والمهارات الرقمية." },
+      { id: "G6", title: "الصف السادس الابتدائي (Grade 6)", desc: "ختام المرحلة الابتدائية وبناء الجاهزية للمرحلة الإعدادية." },
+      { id: "G7", title: "الصف الأول الإعدادي (Grade 7)", desc: "بداية التخصص المنهجي في فروع العلوم والرياضيات والبحث." },
+      { id: "G8", title: "الصف الثاني الإعدادي (Grade 8)", desc: "تطوير التفكير المنطقي والتحليل اللغوي والعلمي." },
+      { id: "G9", title: "الصف الثالث الإعدادي (Grade 9)", desc: "تقييم شامل للمرحلة الإعدادية والتهيئة للمسارات الثانوية." },
+      { id: "G10", title: "الصف الأول الثانوي (Grade 10)", desc: "تأسيس أكاديمي متقدم في العلوم والرياضيات واللغات." },
+      { id: "G11", title: "الصف الثاني الثانوي (Grade 11)", desc: "تعمق تخصصي ومشاريع بحثية ومهارات التفكير النقدي." },
+      { id: "G12", title: "الصف الثالث الثانوي (Grade 12)", desc: "الاستعداد للتخرج والاختبارات النهائية والجاهزية الجامعية." }
+    ];
+
+    const coreSubjects = [
+      { name: "1. اللغة العربية", info: "63 ساعة (56 شرح + 7 مراجعة) • كراسة وواجب" },
+      { name: "2. اللغة الإنجليزية", info: "63 ساعة • مهارات القراءة والتواصل" },
+      { name: "3. الرياضيات", info: "63 ساعة • مستوحاة من كفاءة سنغافورة" },
+      { name: "4. العلوم العامة / التخصصية", info: "63 ساعة • استقصاء وتجارب تطبيقية" },
+      { name: "5. التربية الإسلامية", info: "63 ساعة • القيم والهوية والأخلاق" },
+      { name: "6. الدراسات الاجتماعية", info: "63 ساعة • التاريخ والجغرافيا والمواطنة" },
+      { name: "7. المهارات الرقمية والحوسبة", info: "63 ساعة • التقنية والتفكير الحوسبي" },
+      { name: "8. المسار الإثرائي والمهارات", info: "قراءة حرة، حفظ، وتفكير منطقي" }
+    ];
+
+    function renderGrades() {
+      const container = document.getElementById("gradePills");
+      grades.forEach((g, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "grade-pill" + (idx === 5 ? " active" : "");
+        btn.textContent = g.id;
+        btn.onclick = () => selectGrade(idx, btn);
+        container.appendChild(btn);
+      });
+      selectGrade(5, container.children[5]);
+    }
+
+    function selectGrade(index, btnEl) {
+      document.querySelectorAll("#gradePills .grade-pill").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const g = grades[index];
+      document.getElementById("gradeHeading").textContent = g.title;
+      document.getElementById("gradeSummary").textContent = g.desc;
+      const list = document.getElementById("subjectList");
+      list.innerHTML = coreSubjects.map(s => `
+        <div class="subject-item">
+          <strong>${s.name}</strong>
+          <span>${s.info}</span>
+        </div>
+      `).join("");
+    }
+
+    function selectCurriculum(name, el) {
+      document.querySelectorAll(".pillar-box").forEach(b => b.classList.remove("selected"));
+      el.classList.add("selected");
+      document.getElementById("selectedCurriculumBadge").textContent = "المنهج المختار: " + name;
+      document.getElementById("profCurr").textContent = name;
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function gradeLessonQuiz() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+      const resBox = document.getElementById("lessonQuizResult");
+
+      if (!q1 || !q2 || !q3) {
+        resBox.className = "alert-box alert-info show";
+        resBox.textContent = "يرجى الإجابة عن الأسئلة الثلاثة أولاً لتصحيح الاختبار وتسجيل الدرجة.";
+        return;
+      }
+
+      let score = 0;
+      if (q1.value === "pull") score += 4;
+      if (q2.value === "effect") score += 3;
+      if (q3.value === "light") score += 3;
+
+      resBox.className = "alert-box alert-success show";
+      resBox.textContent = `أحسنت! درجتك هي ${score} / 10. تم تسجيل النتيجة تلقائياً في ملفك الأكاديمي.`;
+      document.getElementById("profScore").textContent = `${score} / 10 (العلوم - الصف الرابع)`;
+    }
+
+    function askPreset(text) {
+      document.getElementById("tutorInput").value = text;
+      sendTutorMsg();
+    }
+
+    function sendTutorMsg() {
+      const input = document.getElementById("tutorInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
+      input.value = "";
+
+      let reply = "سؤال رائع! في مدرسة أبو فارس الرقمية، نربط كل درس بفهم عملي وكراسة مراجعة واختبار قصير. يمكنك تحديد اسم الدرس أو المسألة لأشرحها لك خطوة بخطوة.";
+      if (text.includes("الدفع") || text.includes("السحب")) {
+        reply = "الفرق بسيط: <strong>الدفع</strong> هو تحريك الجسم بعيداً عنك (مثل دفع باب أو ركل كرة)، أما <strong>السحب</strong> فهو تقريب الجسم نحوك (مثل جرّ حقيبة أو فتح درج).";
+      } else if (text.includes("تدريبي") || text.includes("سؤال")) {
+        reply = "سؤال تدريبي: عندما يمسك حارس المرمى كرة سريعة بيديه فتتوقف، ما الأثر الذي أحدثته القوة هنا؟ (الإجابة: إيقاف جسم متحرك).";
+      } else if (text.includes("المجانية") || text.includes("10")) {
+        reply = "جميع الدروس مجانية للجميع، وإذا لم تستطع سداد رسوم الاختبار السنوي (10 دولارات)، يمكنك إكمال <strong>الاختبار التأهيلي للمجانية</strong> في التبويب الرابع لتفعيل ملفك مجاناً بالكامل وبسرية تامة.";
+      }
+
+      setTimeout(() => {
+        chatBox.innerHTML += `<div class="msg ai">${reply}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 250);
+    }
+
+    function submitWaiverTest() {
+      const name = document.getElementById("wName").value.trim() || "طالب مدرسة أبو فارس الرقمية";
+      const q1 = document.querySelector('input[name="wq1"]:checked');
+      const q2 = document.querySelector('input[name="wq2"]:checked');
+      const resBox = document.getElementById("waiverResult");
+
+      if (!q1 || !q2) {
+        resBox.className = "alert-box alert-info show";
+        resBox.textContent = "يرجى الإجابة عن السؤالين التشخيصيين البسيطين لإتمام طلب المجانية.";
+        return;
+      }
+
+      const passed = (q1.value === "4" || q2.value === "900");
+      document.getElementById("profName").textContent = name;
+
+      if (passed) {
+        resBox.className = "alert-box alert-success show";
+        resBox.textContent = `تم اعتماد طلبك بنجاح يا ${name}! تم تفعيل الملف الأكاديمي المجاني بالكامل (إعفاء 100% من رسوم الاختبارات السنوية).`;
+        document.getElementById("headerStatusText").textContent = `${name} • ملف مجاني معتمد (100%)`;
+        document.getElementById("profileWaiverBadge").textContent = "الحالة المالية: إعفاء مجاني معتمد بالكامل";
+        document.getElementById("profileWaiverBadge").className = "badge free";
+      } else {
+        resBox.className = "alert-box alert-info show";
+        resBox.textContent = `أهلاً بك يا ${name}! تم توجيهك إلى حزمة التهيئة السريعة المجانية (أسبوعان)، وبعدها يُفعّل ملفك المجاني مباشرة دون أي رسوم.`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    renderGrades();
+  </script>
+</body>
+</html>
